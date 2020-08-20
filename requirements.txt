@@ -1,0 +1,6 @@
+# dependencies of the kivy_user_prefs portion
+kivy
+ae_core
+ae_i18n
+ae_gui_app
+ae_kivy_app
