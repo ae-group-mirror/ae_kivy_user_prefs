@@ -37,8 +37,8 @@ button more than 3 times within 6 seconds.
 
 This debug mode activation is implemented in the
 event handler method
-:meth:`~ae.kivy_app.on_user_preferences_open`
-of the :mod:`ae.kivy_app` module. It can be
+:meth:`~ae.kivy_app.KivyMainApp.on_user_preferences_open`
+declared in the :mod:`ae.kivy_app` module. It can be
 disabled for your app by simply overriding
 this method with an empty method in your
 main app class.
@@ -50,7 +50,7 @@ from kivy.properties import ObjectProperty                                      
 from ae.kivy_app import FlowDropDown                                                # type: ignore
 
 
-__version__ = '0.0.1'
+__version__ = '0.0.2'
 
 
 Builder.load_string("""\
@@ -261,4 +261,4 @@ Builder.load_string("""\
 
 class FontSizeEditPopup(FlowDropDown):
     """ drop down to select font size """
-    parent_popup_to_close = ObjectProperty()
+    parent_popup_to_close = ObjectProperty()    #: tuple of popup widget instances to be closed if this drop down closes
