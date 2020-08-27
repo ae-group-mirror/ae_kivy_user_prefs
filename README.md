@@ -65,8 +65,8 @@ More info on the features and usage of this portion are available at
 [ReadTheDocs](https://ae.readthedocs.io/en/latest/_autosummary/ae.kivy_user_prefs.html#module-ae.kivy_user_prefs
 "ae_kivy_user_prefs documentation").
 
-<!-- Common files version 0.0.55 deployed  version 0.0.1 (with 0.0.55)
+<!-- Common files version 0.0.60 deployed version 0.1.2 (with 0.0.60)
      to https://gitlab.com/ae-group as ae_kivy_user_prefs module as well as
      to https://ae-group.gitlab.io with CI check results as well as
-     to https://pypi.org/project as ae-kivy-user-prefs package.
+     to https://pypi.org/project/ae-kivy-user-prefs as namespace portion ae-kivy-user-prefs.
 -->
