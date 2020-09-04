@@ -1,5 +1,5 @@
 # dependencies of the kivy_user_prefs portion
-kivy
+kivy==2.0.0rc3
 ae_core
 ae_i18n
 ae_gui_app

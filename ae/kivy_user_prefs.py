@@ -50,7 +50,7 @@ from kivy.properties import ObjectProperty                                      
 from ae.kivy_app import FlowDropDown                                                # type: ignore
 
 
-__version__ = '0.1.2'
+__version__ = '0.1.3'
 
 
 Builder.load_string("""\
@@ -100,11 +100,13 @@ Builder.load_string("""\
         height: app.ae_states['font_size'] * 1.5 if INSTALLED_LANGUAGES else 0
         opacity: 1 if INSTALLED_LANGUAGES else 0
         OptionalButton:
-            ae_flow_id: id_of_flow('change', 'lang_code', self.text)
+            lang_code: DEF_LANGUAGE
+            ae_flow_id: id_of_flow('change', 'lang_code', self.lang_code)
             ae_clicked_kwargs: dict(popups_to_close=(self.parent.parent.parent, ))
             square_fill_color:
-                app.ae_states['selected_item_ink'] if app.main_app.lang_code in ('', self.text) else Window.clearcolor
-            text: DEF_LANGUAGE
+                app.ae_states['selected_item_ink'] if app.main_app.lang_code in ('', self.lang_code) else \
+                Window.clearcolor
+            text: _(self.lang_code)
             visible: DEF_LANGUAGE not in INSTALLED_LANGUAGES
         LangCodeButton:
             lang_idx: 0
@@ -207,7 +209,7 @@ Builder.load_string("""\
     ae_clicked_kwargs: dict(popup_kwargs=dict(parent=self))
     square_fill_color: Window.clearcolor
     circle_fill_color: app.ae_states[self.color_name]
-    text: self.color_name
+    text: _(self.color_name)
 
 
 <ColorPickerOpenPopup@FlowDropDown>:
@@ -226,11 +228,13 @@ Builder.load_string("""\
 
 <LangCodeButton@OptionalButton>:
     lang_idx: 0
-    ae_flow_id: id_of_flow('change', 'lang_code', self.text)
+    lang_code: INSTALLED_LANGUAGES[min(self.lang_idx, len(INSTALLED_LANGUAGES) - 1)]
+    ae_flow_id: id_of_flow('change', 'lang_code', self.lang_code)
     ae_clicked_kwargs: dict(popups_to_close=(self.parent.parent.parent, ))
-    square_fill_color: app.ae_states['selected_item_ink'] if app.main_app.lang_code == self.text else Window.clearcolor
+    square_fill_color:
+        app.ae_states['selected_item_ink'] if app.main_app.lang_code == self.lang_code else Window.clearcolor
     size_hint_x: 1 if self.visible else None
-    text: INSTALLED_LANGUAGES[min(self.lang_idx, len(INSTALLED_LANGUAGES) - 1)]
+    text: _(self.lang_code)
     visible: len(INSTALLED_LANGUAGES) > self.lang_idx
 
 
