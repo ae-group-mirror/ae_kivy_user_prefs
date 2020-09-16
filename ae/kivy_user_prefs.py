@@ -50,7 +50,7 @@ from kivy.properties import ObjectProperty                                      
 from ae.kivy_app import FlowDropDown                                                # type: ignore
 
 
-__version__ = '0.1.3'
+__version__ = '0.1.4'
 
 
 Builder.load_string("""\
@@ -68,7 +68,7 @@ Builder.load_string("""\
 
 
 <UserPreferencesButton@FlowButton>:
-    ae_flow_id: id_of_flow('open', 'user_preferences')
+    tap_flow_id: id_of_flow('open', 'user_preferences')
     circle_fill_color: app.mixed_back_ink
 
 
@@ -90,21 +90,21 @@ Builder.load_string("""\
     FontSizeButton:
         # pass
     UserPrefSlider:
-        ae_state_name: 'sound_volume'
+        app_state_name: 'sound_volume'
         cursor_image: 'atlas://data/images/defaulttheme/audio-volume-high'
     # UserPrefSlider:    current kivy module vibrator.py does not support amplitudes arg of android api
-    #    ae_state_name: 'vibrate_amplitude'
-    #    cursor_image: app.main_app.img_file('vibrate', app.ae_states['font_size'], app.ae_states['light_theme'])
+    #    app_state_name: 'vibrate_amplitude'
+    #    cursor_image: app.main_app.img_file('vibrate', app.app_states['font_size'], app.app_states['light_theme'])
     BoxLayout:
         size_hint_y: None
-        height: app.ae_states['font_size'] * 1.5 if INSTALLED_LANGUAGES else 0
+        height: app.app_states['font_size'] * 1.5 if INSTALLED_LANGUAGES else 0
         opacity: 1 if INSTALLED_LANGUAGES else 0
         OptionalButton:
             lang_code: DEF_LANGUAGE
-            ae_flow_id: id_of_flow('change', 'lang_code', self.lang_code)
-            ae_clicked_kwargs: dict(popups_to_close=(self.parent.parent.parent, ))
+            tap_flow_id: id_of_flow('change', 'lang_code', self.lang_code)
+            tap_kwargs: dict(popups_to_close=(self.parent.parent.parent, ))
             square_fill_color:
-                app.ae_states['selected_item_ink'] if app.main_app.lang_code in ('', self.lang_code) else \
+                app.app_states['selected_item_ink'] if app.main_app.lang_code in ('', self.lang_code) else \
                 Window.clearcolor
             text: _(self.lang_code)
             visible: DEF_LANGUAGE not in INSTALLED_LANGUAGES
@@ -118,22 +118,22 @@ Builder.load_string("""\
             lang_idx: 3
     BoxLayout:
         size_hint_y: None
-        height: app.ae_states['font_size'] * 1.5
+        height: app.app_states['font_size'] * 1.5
         FlowButton:
-            ae_flow_id: id_of_flow('change', 'light_theme')
-            ae_clicked_kwargs: dict(light_theme=False)
+            tap_flow_id: id_of_flow('change', 'light_theme')
+            tap_kwargs: dict(light_theme=False)
             text: _("dark")
             color: THEME_DARK_FONT_COLOR or self.color
             square_fill_color: THEME_DARK_BACKGROUND_COLOR or self.square_fill_color
         FlowButton:
-            ae_flow_id: id_of_flow('change', 'light_theme')
-            ae_clicked_kwargs: dict(light_theme=True)
+            tap_flow_id: id_of_flow('change', 'light_theme')
+            tap_kwargs: dict(light_theme=True)
             text: _("light")
             color: THEME_LIGHT_FONT_COLOR or self.color
             square_fill_color: THEME_LIGHT_BACKGROUND_COLOR or self.square_fill_color
     BoxLayout:
         size_hint_y: None
-        height: app.ae_states['font_size'] * 1.5 if app.main_app.debug else 0
+        height: app.app_states['font_size'] * 1.5 if app.main_app.debug else 0
         opacity: 1 if app.main_app.debug else 0
         DebugLevelButton:
             level_idx: 0
@@ -145,7 +145,7 @@ Builder.load_string("""\
             level_idx: 3
     BoxLayout:
         size_hint_y: None
-        height: app.ae_states['font_size'] * 1.5 if app.main_app.debug else 0
+        height: app.app_states['font_size'] * 1.5 if app.main_app.debug else 0
         opacity: 1 if app.main_app.debug else 0
         KbdInputModeButton:
             text: 'below_target'
@@ -166,8 +166,8 @@ Builder.load_string("""\
 
 
 <FontSizeButton@FlowButton>:
-    ae_flow_id: id_of_flow('edit', 'font_size')
-    ae_clicked_kwargs: dict(popup_kwargs=dict(parent_popup_to_close=self.parent.parent, parent=self))
+    tap_flow_id: id_of_flow('edit', 'font_size')
+    tap_kwargs: dict(popup_kwargs=dict(parent_popup_to_close=self.parent.parent, parent=self))
     square_fill_color: Window.clearcolor
 
 
@@ -200,21 +200,21 @@ Builder.load_string("""\
     color: app.font_color
     background_normal: ''
     background_color:
-        app.ae_states['selected_item_ink'] if app.main_app.font_size == self.font_size else Window.clearcolor
+        app.app_states['selected_item_ink'] if app.main_app.font_size == self.font_size else Window.clearcolor
 
 
 <ChangeColorButton@FlowButton>:
     color_name: 'flow_id_ink'
-    ae_flow_id: id_of_flow('open', 'color_picker', self.color_name)
-    ae_clicked_kwargs: dict(popup_kwargs=dict(parent=self))
+    tap_flow_id: id_of_flow('open', 'color_picker', self.color_name)
+    tap_kwargs: dict(popup_kwargs=dict(parent=self))
     square_fill_color: Window.clearcolor
-    circle_fill_color: app.ae_states[self.color_name]
+    circle_fill_color: app.app_states[self.color_name]
     text: _(self.color_name)
 
 
 <ColorPickerOpenPopup@FlowDropDown>:
     ColorPicker:
-        color: app.ae_states[root.attach_to.color_name] if root.attach_to else (0, 0, 0, 0)
+        color: app.app_states[root.attach_to.color_name] if root.attach_to else (0, 0, 0, 0)
         on_color: root.attach_to and app.main_app.change_app_state(root.attach_to.color_name, tuple(args[1]))
         size_hint_y: None
         height: self.width
@@ -229,10 +229,10 @@ Builder.load_string("""\
 <LangCodeButton@OptionalButton>:
     lang_idx: 0
     lang_code: INSTALLED_LANGUAGES[min(self.lang_idx, len(INSTALLED_LANGUAGES) - 1)]
-    ae_flow_id: id_of_flow('change', 'lang_code', self.lang_code)
-    ae_clicked_kwargs: dict(popups_to_close=(self.parent.parent.parent, ))
+    tap_flow_id: id_of_flow('change', 'lang_code', self.lang_code)
+    tap_kwargs: dict(popups_to_close=(self.parent.parent.parent, ))
     square_fill_color:
-        app.ae_states['selected_item_ink'] if app.main_app.lang_code == self.lang_code else Window.clearcolor
+        app.app_states['selected_item_ink'] if app.main_app.lang_code == self.lang_code else Window.clearcolor
     size_hint_x: 1 if self.visible else None
     text: _(self.lang_code)
     visible: len(INSTALLED_LANGUAGES) > self.lang_idx
@@ -240,20 +240,20 @@ Builder.load_string("""\
 
 <DebugLevelButton@OptionalButton>:
     level_idx: 0
-    ae_flow_id: id_of_flow('change', 'debug_level', self.text)
-    ae_clicked_kwargs: dict(popups_to_close=(self.parent.parent.parent, ))
+    tap_flow_id: id_of_flow('change', 'debug_level', self.text)
+    tap_kwargs: dict(popups_to_close=(self.parent.parent.parent, ))
     square_fill_color:
-        app.ae_states['selected_item_ink'] if app.main_app.debug_level == self.level_idx else Window.clearcolor
+        app.app_states['selected_item_ink'] if app.main_app.debug_level == self.level_idx else Window.clearcolor
     size_hint_x: 1 if self.visible else None
     text: DEBUG_LEVELS[min(self.level_idx, len(DEBUG_LEVELS) - 1)]
     visible: app.main_app.debug and self.level_idx < len(DEBUG_LEVELS)
 
 
 <KbdInputModeButton@OptionalButton>:
-    ae_flow_id: id_of_flow('change', 'kbd_input_mode', self.text)
-    ae_clicked_kwargs: dict(popups_to_close=(self.parent.parent.parent, ))
+    tap_flow_id: id_of_flow('change', 'kbd_input_mode', self.text)
+    tap_kwargs: dict(popups_to_close=(self.parent.parent.parent, ))
     square_fill_color:
-        app.ae_states['selected_item_ink'] if app.main_app.kbd_input_mode == self.text else Window.clearcolor
+        app.app_states['selected_item_ink'] if app.main_app.kbd_input_mode == self.text else Window.clearcolor
     size_hint_x: 1 if self.visible else None
     visible: app.main_app.debug
 
