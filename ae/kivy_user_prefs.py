@@ -50,7 +50,7 @@ from kivy.properties import ObjectProperty                                      
 from ae.kivy_app import FlowDropDown                                                # type: ignore
 
 
-__version__ = '0.1.4'
+__version__ = '0.1.5'
 
 
 Builder.load_string("""\
