@@ -45,12 +45,9 @@ main app class.
 """
 from kivy.lang import Builder                                                       # type: ignore
 # pylint: disable=no-name-in-module
-from kivy.properties import ObjectProperty                                          # type: ignore
-
-from ae.kivy_app import FlowDropDown                                                # type: ignore
 
 
-__version__ = '0.1.5'
+__version__ = '0.1.6'
 
 
 Builder.load_string("""\
@@ -160,41 +157,62 @@ Builder.load_string("""\
     OptionalButton:
         square_fill_color: Window.clearcolor
         size_hint_x: 1
-        text: 'kivy settings'
-        visible: app.main_app.debug
+        text: "kivy settings"
+        visible: app.main_app.verbose
         on_release: app.open_settings()
+    OptionalButton:
+        tap_flow_id: id_of_flow('open', 'f_string_evaluator')
+        tap_kwargs: dict(tap_widget=self, popup_kwargs=dict(parent=self, title=self.text))
+        square_fill_color: Window.clearcolor
+        size_hint_x: 1
+        text: "help message f-string evaluator"
+        visible: app.main_app.debug
+
+
+<FStringEvaluatorOpenPopup@FlowPopup>:
+    BoxLayout:
+        orientation: 'vertical'
+        FlowInput:
+            id: eval_text
+            size_hint_y: None
+            height: app.main_app.font_size * 1.5
+            focus: True
+        FlowButton:
+            text: "evaluate '" + eval_text.text + "'"
+            size_hint_y: None
+            height: app.main_app.font_size * 1.5
+            circle_fill_color: app.app_states['selected_item_ink']
+            on_release:
+                result_label.text = str(_(eval_text.text, \
+                **dict(zip(('glo_vars', 'loc_vars'), app.main_app.help_variables(dict(self=self, tap_widget=self))))))
+        ScrollView:
+            do_scroll_x: False
+            Label:
+                id: result_label
+                text_size: self.width, None
+                size_hint: 1, None
+                height: self.texture_size[1]
+                color: app.font_color
+                font_size: app.app_states['font_size'] / 1.5
 
 
 <FontSizeButton@FlowButton>:
     tap_flow_id: id_of_flow('edit', 'font_size')
-    tap_kwargs: dict(popup_kwargs=dict(parent_popup_to_close=self.parent.parent, parent=self))
+    tap_kwargs: dict(tap_widget=self, popup_kwargs=dict(parent=self, parent_popup_to_close=self.parent.parent))
     square_fill_color: Window.clearcolor
 
 
-<FontSizeEditPopup>:
-    on_select:
-        app.main_app.change_flow(id_of_flow('change', 'font_size'), \
-        font_size=args[1], popups_to_close=(self.parent_popup_to_close, ))
-    FontSizeSelectButton:
-        font_size: MIN_FONT_SIZE
-    FontSizeSelectButton:
-        font_size: MIN_FONT_SIZE + (MAX_FONT_SIZE - MIN_FONT_SIZE) * 1 / 6
-    FontSizeSelectButton:
-        font_size: MIN_FONT_SIZE + (MAX_FONT_SIZE - MIN_FONT_SIZE) * 2 / 6
-    FontSizeSelectButton:
-        font_size: (MIN_FONT_SIZE + MAX_FONT_SIZE) / 2
-    FontSizeSelectButton:
-        font_size: MIN_FONT_SIZE + (MAX_FONT_SIZE - MIN_FONT_SIZE) * 4 / 6
-    FontSizeSelectButton:
-        font_size: MIN_FONT_SIZE + (MAX_FONT_SIZE - MIN_FONT_SIZE) * 5 / 6
-    FontSizeSelectButton:
-        font_size: MAX_FONT_SIZE
+<FontSizeEditPopup@FlowDropDown>:
+    child_data_maps:
+        [dict(cls='FontSizeSelectButton', attributes=dict( \
+        font_size=MIN_FONT_SIZE + (MAX_FONT_SIZE - MIN_FONT_SIZE) * fs / 12)) for fs in range(12)]
 
 
-<FontSizeSelectButton@Button>:
-    # text: f'Aa Bb Zz {round(self.font_size)}'  F-STRING displaying always 15 as font size
+<FontSizeSelectButton@Button>:      # cannot set font_size on FlowButton
+    help_id: app.main_app.help_flow_id(id_of_flow('change', 'font_size', str(self.font_size)))
+    # text: f'Aa Bb Zz {round(self.font_size)}'  F-STRING displaying always 15 for different font sizes?!?!?
     text: 'Aa Bb Zz {}'.format(round(self.font_size))
-    on_release: self.parent.parent.select(self.font_size)
+    on_release: app.main_app.change_flow(id_of_flow('change', 'font_size', str(self.font_size)))
     size_hint_y: None
     size: self.texture_size
     color: app.font_color
@@ -206,7 +224,6 @@ Builder.load_string("""\
 <ChangeColorButton@FlowButton>:
     color_name: 'flow_id_ink'
     tap_flow_id: id_of_flow('open', 'color_picker', self.color_name)
-    tap_kwargs: dict(popup_kwargs=dict(parent=self))
     square_fill_color: Window.clearcolor
     circle_fill_color: app.app_states[self.color_name]
     text: _(self.color_name)
@@ -261,8 +278,3 @@ Builder.load_string("""\
 <UserPrefSlider@AppStateSlider>:
 
 """)
-
-
-class FontSizeEditPopup(FlowDropDown):
-    """ drop down to select font size """
-    parent_popup_to_close = ObjectProperty()    #: tuple of popup widget instances to be closed if this drop down closes
