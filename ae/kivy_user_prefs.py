@@ -46,7 +46,7 @@ main app class.
 from kivy.lang import Builder                                                       # type: ignore
 
 
-__version__ = '0.1.7'
+__version__ = '0.1.8'
 
 
 Builder.load_string("""\
@@ -144,7 +144,7 @@ Builder.load_string("""\
             square_fill_ink: THEME_LIGHT_BACKGROUND_COLOR or self.square_fill_ink
     BoxLayout:
         size_hint_y: None
-        height: app.app_states['font_size'] * 1.5 if app.main_app.debug else 0
+        height: app.main_app.font_size * 1.5 if app.main_app.debug else 0
         opacity: 1 if app.main_app.debug else 0
         DebugLevelButton:
             level_idx: 0
@@ -156,7 +156,7 @@ Builder.load_string("""\
             level_idx: 3
     BoxLayout:
         size_hint_y: None
-        height: app.app_states['font_size'] * 1.5 if app.main_app.debug else 0
+        height: app.main_app.font_size * 1.5 if app.main_app.debug else 0
         opacity: 1 if app.main_app.debug else 0
         KbdInputModeButton:
             text: 'below_target'
@@ -264,6 +264,6 @@ Builder.load_string("""\
                 size_hint: 1, None
                 height: self.texture_size[1]
                 color: app.font_color
-                font_size: app.app_states['font_size'] / 1.5
+                font_size: app.main_app.font_size * 0.75
 
 """)
