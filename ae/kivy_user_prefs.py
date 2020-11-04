@@ -46,7 +46,7 @@ main app class.
 from kivy.lang import Builder                                                       # type: ignore
 
 
-__version__ = '0.1.8'
+__version__ = '0.1.9'
 
 
 Builder.load_string("""\
