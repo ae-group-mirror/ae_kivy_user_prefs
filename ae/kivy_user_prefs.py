@@ -46,7 +46,7 @@ main app class.
 from kivy.lang import Builder                                                       # type: ignore
 
 
-__version__ = '0.1.9'
+__version__ = '0.1.10'
 
 
 Builder.load_string("""\
@@ -176,7 +176,7 @@ Builder.load_string("""\
         on_release: app.open_settings()
     OptionalButton:
         tap_flow_id: id_of_flow('open', 'f_string_evaluator')
-        tap_kwargs: dict(tap_widget=self, popup_kwargs=dict(parent=self, title=self.text))
+        tap_kwargs: dict(popup_kwargs=dict(title=self.text))
         square_fill_ink: Window.clearcolor
         size_hint_x: 1
         text: "help message f-string evaluator"
