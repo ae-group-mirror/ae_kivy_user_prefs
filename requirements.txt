@@ -1,3 +1,8 @@
-# dependencies of the kivy_user_prefs portion
+# dependencies of the kivy_user_prefs portion (hidden in kv string)
+ae_base
+ae_paths
+ae_i18n
+ae_core
 kivy==2.0.0rc4
-ae_kivy_app         # dependencies hidden in kv string
+ae_gui_app
+ae_kivy_app

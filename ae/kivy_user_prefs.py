@@ -46,14 +46,14 @@ main app class.
 from kivy.lang import Builder                                                       # type: ignore
 
 
-__version__ = '0.1.10'
+__version__ = '0.1.11'
 
 
 Builder.load_string("""\
 #: import file_lines ae.base.file_lines
 #: import file_write ae.base.file_write
 
-#: import PATH_PLACEHOLDERS ae.paths.PATH_PLACEHOLDERS
+#: import norm_path ae.paths.norm_path
 
 #: import DEF_LANGUAGE ae.i18n.DEF_LANGUAGE
 #: import INSTALLED_LANGUAGES ae.i18n.INSTALLED_LANGUAGES
@@ -242,9 +242,9 @@ Builder.load_string("""\
             size_hint_y: None
             height: app.main_app.font_size * 1.8
             focus: True
-            auto_complete_texts: file_lines("{ado}/FStringEvalSuggestions.txt".format(**PATH_PLACEHOLDERS))
+            auto_complete_texts: file_lines(norm_path("{ado}/FStringEvalSuggestions.txt"))
             on_auto_complete_texts:
-                file_write(self.auto_complete_texts, "{ado}/FStringEvalSuggestions.txt".format(**PATH_PLACEHOLDERS))
+                file_write(self.auto_complete_texts, norm_path("{ado}/FStringEvalSuggestions.txt"))
             on_text_validate:
                 result_label.text = str(_(eval_text.text, \
                 **dict(zip(('glo_vars', 'loc_vars'), app.main_app.help_variables(dict(self=self, tap_widget=self))))))
