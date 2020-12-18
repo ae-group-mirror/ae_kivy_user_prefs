@@ -3,6 +3,6 @@ ae_base
 ae_paths
 ae_i18n
 ae_core
-kivy==2.0.0rc4
+kivy
 ae_gui_app
 ae_kivy_app
