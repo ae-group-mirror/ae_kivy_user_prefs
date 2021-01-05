@@ -2,51 +2,50 @@
 user preferences widgets for your kivy app
 ==========================================
 
-This namespace portion is providing a set of widgets
-for to allow the user of your app to change the
-her/his personal app settings/preferences, like
-the theme, the font size, the language and the used
-colors.
+This namespace portion is providing a set of widgets for to allow the user of your app to change the her/his personal
+app settings/preferences, like the theme, the font size, the language and the used colors.
 
-For to use it in your app you have to import this module.
-This can be done either in one of the modules
-of your app via::
+For to use it in your app import this module, which can be done either in one of the modules of your app via::
 
     import ae.kivy_user_prefs
 
-Alternatively you can also import it within your main KV
-file, like this::
+Alternatively and when you use the Kivy framework for your app, you can import it within your main KV file, like this::
 
     #: import _any_dummy_name ae.kivy_user_prefs
 
-The user preferences are implemented as a
-:class:`~ae.kivy_app.FlowDropDown` via the widget
-`UserPreferencesOpenPopup`.
+.. note::
+    The i18n translation texts of the namespace portion get registered on importing. When you import this portion
+    from the main KV file and your app is overwriting a translation text of this portion, then you have to make
+    sure that the translation texts of your main app get registered after the import of this portion. For that you
+    can use the `on_app_build` event which gets fired after Kivy has imported the main KV file.
 
-For to integrate it in your app you simply
-add the `UserPreferencesButton` widget to
-the main KV file of your app.
+
+The user preferences are implemented as a :class:`~ae.kivy_app.FlowDropDown` via the widget `UserPreferencesOpenPopup`.
+
+For to integrate it in your app you simply add the `UserPreferencesButton` widget to the main KV file of your app.
 
 
 user preferences debug mode
 ---------------------------
 
-The user preferences are activating a debug mode
-when you click/touch the `UserPreferencesButton`
-button more than 3 times within 6 seconds.
+The user preferences are activating a debug mode when you click/touch the `UserPreferencesButton` button more than three
+times within 6 seconds.
 
-This debug mode activation is implemented in the
-event handler method
-:meth:`~ae.kivy_app.KivyMainApp.on_user_preferences_open`
-declared in the :mod:`ae.kivy_app` module. It can be
-disabled for your app by simply overriding
-this method with an empty method in your
-main app class.
+This debug mode activation is implemented in the :meth:`~ae.kivy_app.KivyMainApp.on_user_preferences_open`  event
+handler method declared in the :mod:`ae.kivy_app` module. It can be disabled for your app by simply overriding this
+method with an empty method in your main app class.
+
 """
 from kivy.lang import Builder                                                       # type: ignore
+from ae.i18n import register_package_translations                                   # type: ignore
+from ae.gui_app import register_package_images                                      # type: ignore
 
 
-__version__ = '0.1.12'
+__version__ = '0.1.13'
+
+
+register_package_translations()
+register_package_images()
 
 
 Builder.load_string("""\
@@ -68,12 +67,12 @@ Builder.load_string("""\
 #: import THEME_DARK_FONT_COLOR ae.gui_app.THEME_DARK_FONT_COLOR
 
 
-<UserPreferencesButton@FlowButton>:
+<UserPreferencesButton@FlowButton>
     tap_flow_id: id_of_flow('open', 'user_preferences')
     ellipse_fill_ink: app.mixed_back_ink
 
 
-<UserPreferencesOpenPopup@FlowDropDown>:
+<UserPreferencesOpenPopup@FlowDropDown>
     canvas.before:
         Color:
             rgba: app.mixed_back_ink
@@ -182,14 +181,14 @@ Builder.load_string("""\
         text: "help message f-string evaluator"
         visible: app.main_app.debug
 
-<ChangeColorButton@FlowButton>:
+<ChangeColorButton@FlowButton>
     color_name: 'flow_id_ink'
     tap_flow_id: id_of_flow('open', 'color_editor', self.color_name)
     square_fill_ink: Window.clearcolor
     ellipse_fill_ink: app.app_states[self.color_name]
     text: _(self.color_name)
 
-<ColorEditorOpenPopup@FlowDropDown>:
+<ColorEditorOpenPopup@FlowDropDown>
     auto_width_anim_duration: 0.3
     fully_opened: False
     on_complete_opened: self.fully_opened = True; color_editor.color = app.app_states[root.attach_to.color_name]
@@ -205,7 +204,7 @@ Builder.load_string("""\
                 pos: self.pos
                 size: self.size
 
-<LangCodeButton@OptionalButton>:
+<LangCodeButton@OptionalButton>
     lang_idx: 0
     lang_code: INSTALLED_LANGUAGES[min(self.lang_idx, len(INSTALLED_LANGUAGES) - 1)]
     tap_flow_id: id_of_flow('change', 'lang_code', self.lang_code)
@@ -216,7 +215,7 @@ Builder.load_string("""\
     text: _(self.lang_code)
     visible: len(INSTALLED_LANGUAGES) > self.lang_idx
 
-<DebugLevelButton@OptionalButton>:
+<DebugLevelButton@OptionalButton>
     level_idx: 0
     tap_flow_id: id_of_flow('change', 'debug_level', self.text)
     tap_kwargs: dict(popups_to_close=(self.parent.parent.parent, ))
@@ -226,7 +225,7 @@ Builder.load_string("""\
     text: DEBUG_LEVELS[min(self.level_idx, len(DEBUG_LEVELS) - 1)]
     visible: app.main_app.debug and self.level_idx < len(DEBUG_LEVELS)
 
-<KbdInputModeButton@OptionalButton>:
+<KbdInputModeButton@OptionalButton>
     tap_flow_id: id_of_flow('change', 'kbd_input_mode', self.text)
     tap_kwargs: dict(popups_to_close=(self.parent.parent.parent, ))
     square_fill_ink:
@@ -234,7 +233,7 @@ Builder.load_string("""\
     size_hint_x: 1 if self.visible else None
     visible: app.main_app.debug
 
-<FStringEvaluatorOpenPopup@FlowPopup>:
+<FStringEvaluatorOpenPopup@FlowPopup>
     BoxLayout:
         orientation: 'vertical'
         FlowInput:
