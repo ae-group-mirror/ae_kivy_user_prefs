@@ -20,7 +20,7 @@ Alternatively and when you use the Kivy framework for your app, you can import i
     can use the `on_app_build` event which gets fired after Kivy has imported the main KV file.
 
 
-The user preferences are implemented as a :class:`~ae.kivy_app.FlowDropDown` via the widget `UserPreferencesOpenPopup`.
+The user preferences are implemented as a :class:`~ae.kivy_app.FlowDropDown` via the widget `UserPreferencesPopup`.
 
 For to integrate it in your app you simply add the `UserPreferencesButton` widget to the main KV file of your app.
 
@@ -41,7 +41,7 @@ from ae.i18n import register_package_translations                               
 from ae.gui_app import register_package_images                                      # type: ignore
 
 
-__version__ = '0.1.13'
+__version__ = '0.1.14'
 
 
 register_package_translations()
@@ -72,7 +72,7 @@ Builder.load_string("""\
     ellipse_fill_ink: app.mixed_back_ink
 
 
-<UserPreferencesOpenPopup@FlowDropDown>
+<UserPreferencesPopup@FlowDropDown>
     canvas.before:
         Color:
             rgba: app.mixed_back_ink
@@ -188,7 +188,7 @@ Builder.load_string("""\
     ellipse_fill_ink: app.app_states[self.color_name]
     text: _(self.color_name)
 
-<ColorEditorOpenPopup@FlowDropDown>
+<ColorEditorPopup@FlowDropDown>
     auto_width_anim_duration: 0.3
     fully_opened: False
     on_complete_opened: self.fully_opened = True; color_editor.color = app.app_states[root.attach_to.color_name]
@@ -233,7 +233,7 @@ Builder.load_string("""\
     size_hint_x: 1 if self.visible else None
     visible: app.main_app.debug
 
-<FStringEvaluatorOpenPopup@FlowPopup>
+<FStringEvaluatorPopup@FlowPopup>
     BoxLayout:
         orientation: 'vertical'
         FlowInput:
