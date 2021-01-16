@@ -41,11 +41,11 @@ from ae.i18n import register_package_translations                               
 from ae.gui_app import register_package_images                                      # type: ignore
 
 
-__version__ = '0.1.14'
+__version__ = '0.1.15'
 
 
-register_package_translations()
-register_package_images()
+register_package_translations('ae.inspector', 'ae.i18n')
+register_package_images('ae.inspector', 'ae.gui_app')
 
 
 Builder.load_string("""\
@@ -61,16 +61,14 @@ Builder.load_string("""\
 
 #: import MIN_FONT_SIZE ae.gui_app.MIN_FONT_SIZE
 #: import MAX_FONT_SIZE ae.gui_app.MAX_FONT_SIZE
-#: import THEME_LIGHT_BACKGROUND_COLOR ae.gui_app.THEME_LIGHT_BACKGROUND_COLOR
-#: import THEME_LIGHT_FONT_COLOR ae.gui_app.THEME_LIGHT_FONT_COLOR
 #: import THEME_DARK_BACKGROUND_COLOR ae.gui_app.THEME_DARK_BACKGROUND_COLOR
 #: import THEME_DARK_FONT_COLOR ae.gui_app.THEME_DARK_FONT_COLOR
-
+#: import THEME_LIGHT_BACKGROUND_COLOR ae.gui_app.THEME_LIGHT_BACKGROUND_COLOR
+#: import THEME_LIGHT_FONT_COLOR ae.gui_app.THEME_LIGHT_FONT_COLOR
 
 <UserPreferencesButton@FlowButton>
     tap_flow_id: id_of_flow('open', 'user_preferences')
     ellipse_fill_ink: app.mixed_back_ink
-
 
 <UserPreferencesPopup@FlowDropDown>
     canvas.before:
@@ -264,5 +262,4 @@ Builder.load_string("""\
                 height: self.texture_size[1]
                 color: app.font_color
                 font_size: app.main_app.font_size * 0.75
-
 """)
