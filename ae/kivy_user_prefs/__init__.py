@@ -41,11 +41,11 @@ from ae.i18n import register_package_translations                               
 from ae.gui_app import register_package_images                                      # type: ignore
 
 
-__version__ = '0.1.15'
+__version__ = '0.1.16'
 
 
-register_package_translations('ae.inspector', 'ae.i18n')
-register_package_images('ae.inspector', 'ae.gui_app')
+register_package_translations()
+register_package_images()
 
 
 Builder.load_string("""\
