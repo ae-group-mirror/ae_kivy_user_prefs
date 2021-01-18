@@ -16,8 +16,9 @@ Alternatively and when you use the Kivy framework for your app, you can import i
 .. note::
     The i18n translation texts of the namespace portion get registered on importing. When you import this portion
     from the main KV file and your app is overwriting a translation text of this portion, then you have to make
-    sure that the translation texts of your main app get registered after the import of this portion. For that you
-    can use the `on_app_build` event which gets fired after Kivy has imported the main KV file.
+    sure that the translation texts of your main app get registered after the import of this portion. For that reason
+    :class:`~ae.gui_app.MainAppBase` is using the `on_app_build` event for to load the application resources, which gets
+    fired after Kivy has imported the main KV file.
 
 
 The user preferences are implemented as a :class:`~ae.kivy_app.FlowDropDown` via the widget `UserPreferencesPopup`.
@@ -37,23 +38,16 @@ method with an empty method in your main app class.
 
 """
 from kivy.lang import Builder                                                       # type: ignore
-from ae.i18n import register_package_translations                                   # type: ignore
 from ae.gui_app import register_package_images                                      # type: ignore
 
 
-__version__ = '0.1.16'
+__version__ = '0.1.17'
 
 
-register_package_translations()
 register_package_images()
 
 
 Builder.load_string("""\
-#: import file_lines ae.base.file_lines
-#: import file_write ae.base.file_write
-
-#: import norm_path ae.paths.norm_path
-
 #: import DEF_LANGUAGE ae.i18n.DEF_LANGUAGE
 #: import INSTALLED_LANGUAGES ae.i18n.INSTALLED_LANGUAGES
 
