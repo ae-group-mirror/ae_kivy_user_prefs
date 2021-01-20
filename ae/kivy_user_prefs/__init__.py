@@ -41,7 +41,7 @@ from kivy.lang import Builder                                                   
 from ae.gui_app import register_package_images                                      # type: ignore
 
 
-__version__ = '0.1.17'
+__version__ = '0.1.18'
 
 
 register_package_images()
@@ -104,7 +104,7 @@ Builder.load_string("""\
         OptionalButton:
             lang_code: DEF_LANGUAGE
             tap_flow_id: id_of_flow('change', 'lang_code', self.lang_code)
-            tap_kwargs: dict(popups_to_close=(self.parent.parent.parent, ))
+            tap_kwargs: dict(popups_to_close=(root, ))
             square_fill_ink:
                 app.app_states['selected_item_ink'] if app.main_app.lang_code in ('', self.lang_code) else \
                 Window.clearcolor
@@ -172,6 +172,14 @@ Builder.load_string("""\
         size_hint_x: 1
         text: "help message f-string evaluator"
         visible: app.main_app.debug
+    OptionalButton:
+        square_fill_ink: Window.clearcolor
+        size_hint_x: 1
+        text: "backup configs/resources"
+        visible: app.main_app.debug
+        on_release:
+            app.main_app.show_message("at: " + app.main_app.backup_config_resources(), title="cfg/res backup stored"); \
+            root.close()
 
 <ChangeColorButton@FlowButton>
     color_name: 'flow_id_ink'
