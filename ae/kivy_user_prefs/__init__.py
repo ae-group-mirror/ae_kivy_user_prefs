@@ -38,10 +38,11 @@ method with an empty method in your main app class.
 
 """
 from kivy.lang import Builder                                                       # type: ignore
+
 from ae.gui_app import register_package_images                                      # type: ignore
 
 
-__version__ = '0.1.18'
+__version__ = '0.1.19'
 
 
 register_package_images()
@@ -243,7 +244,7 @@ Builder.load_string("""\
             focus: True
             auto_complete_texts: file_lines(norm_path("{ado}/FStringEvalSuggestions.txt"))
             on_auto_complete_texts:
-                file_write(self.auto_complete_texts, norm_path("{ado}/FStringEvalSuggestions.txt"))
+                write_file_text(self.auto_complete_texts, norm_path("{ado}/FStringEvalSuggestions.txt"))
             on_text_validate:
                 result_label.text = str(_(eval_text.text, \
                 **dict(zip(('glo_vars', 'loc_vars'), app.main_app.help_variables(dict(self=self, tap_widget=self))))))
