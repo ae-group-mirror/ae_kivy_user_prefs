@@ -5,5 +5,5 @@ This is a minimal unit test module with incomplete coverage because kivy is curr
 from ae.kivy_user_prefs import __version__
 
 
-def test_import_basics():  # for to pass gitlab-CI
+def test_import_basics():  # to pass gitlab-CI
     assert __version__

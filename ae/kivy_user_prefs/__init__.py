@@ -2,10 +2,10 @@
 user preferences widgets for your kivy app
 ==========================================
 
-This namespace portion is providing a set of widgets for to allow the user of your app to change the her/his personal
+This namespace portion is providing a set of widgets to allow the user of your app to change the her/his personal
 app settings/preferences, like the theme, the font size, the language and the used colors.
 
-For to use it in your app import this module, which can be done either in one of the modules of your app via::
+To use it in your app import this module, which can be done either in one of the modules of your app via::
 
     import ae.kivy_user_prefs
 
@@ -17,13 +17,13 @@ Alternatively and when you use the Kivy framework for your app, you can import i
     The i18n translation texts of the namespace portion get registered on importing. When you import this portion
     from the main KV file and your app is overwriting a translation text of this portion, then you have to make
     sure that the translation texts of your main app get registered after the import of this portion. For that reason
-    :class:`~ae.gui_app.MainAppBase` is using the `on_app_build` event for to load the application resources, which gets
+    :class:`~ae.gui_app.MainAppBase` is using the `on_app_build` event to load the application resources, which gets
     fired after Kivy has imported the main KV file.
 
 
 The user preferences are implemented as a :class:`~ae.kivy_app.FlowDropDown` via the widget `UserPreferencesPopup`.
 
-For to integrate it in your app you simply add the `UserPreferencesButton` widget to the main KV file of your app.
+To integrate it in your app you simply add the `UserPreferencesButton` widget to the main KV file of your app.
 
 
 user preferences debug mode
@@ -42,7 +42,7 @@ from kivy.lang import Builder                                                   
 from ae.gui_app import register_package_images                                      # type: ignore
 
 
-__version__ = '0.1.19'
+__version__ = '0.1.20'
 
 
 register_package_images()
@@ -166,6 +166,13 @@ Builder.load_string("""\
         text: "kivy settings"
         visible: app.main_app.verbose
         on_release: app.open_settings()
+    OptionalButton:
+        tap_flow_id: id_of_flow('open', 'iterable_displayer')
+        tap_kwargs: dict(popup_kwargs=dict(title=self.text, data=app.main_app.app_env_dict()))
+        square_fill_ink: Window.clearcolor
+        size_hint_x: 1
+        text: "app and system info"
+        visible: app.main_app.debug
     OptionalButton:
         tap_flow_id: id_of_flow('open', 'f_string_evaluator')
         tap_kwargs: dict(popup_kwargs=dict(title=self.text))
