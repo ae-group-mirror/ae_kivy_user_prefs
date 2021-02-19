@@ -42,7 +42,7 @@ from kivy.lang import Builder                                                   
 from ae.gui_app import register_package_images                                      # type: ignore
 
 
-__version__ = '0.1.20'
+__version__ = '0.1.21'
 
 
 register_package_images()
@@ -167,7 +167,7 @@ Builder.load_string("""\
         visible: app.main_app.verbose
         on_release: app.open_settings()
     OptionalButton:
-        tap_flow_id: id_of_flow('open', 'iterable_displayer')
+        tap_flow_id: id_of_flow('open', 'iterable_displayer', 'app env info')
         tap_kwargs: dict(popup_kwargs=dict(title=self.text, data=app.main_app.app_env_dict()))
         square_fill_ink: Window.clearcolor
         size_hint_x: 1
