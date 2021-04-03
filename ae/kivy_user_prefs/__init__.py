@@ -42,7 +42,7 @@ from kivy.lang import Builder                                                   
 from ae.gui_app import register_package_images                                      # type: ignore
 
 
-__version__ = '0.1.21'
+__version__ = '0.1.22'
 
 
 register_package_images()
@@ -100,7 +100,7 @@ Builder.load_string("""\
         step: 1
     BoxLayout:
         size_hint_y: None
-        height: app.app_states['font_size'] * 1.5 if INSTALLED_LANGUAGES else 0
+        height: app.button_height if INSTALLED_LANGUAGES else 0
         opacity: 1 if INSTALLED_LANGUAGES else 0
         OptionalButton:
             lang_code: DEF_LANGUAGE
@@ -121,7 +121,7 @@ Builder.load_string("""\
             lang_idx: 3
     BoxLayout:
         size_hint_y: None
-        height: app.app_states['font_size'] * 1.5
+        height: app.button_height
         FlowButton:
             tap_flow_id: id_of_flow('change', 'light_theme')
             tap_kwargs: dict(light_theme=False)
@@ -136,7 +136,7 @@ Builder.load_string("""\
             square_fill_ink: THEME_LIGHT_BACKGROUND_COLOR or self.square_fill_ink
     BoxLayout:
         size_hint_y: None
-        height: app.main_app.font_size * 1.5 if app.main_app.debug else 0
+        height: app.button_height if app.main_app.debug else 0
         opacity: 1 if app.main_app.debug else 0
         DebugLevelButton:
             level_idx: 0
@@ -148,7 +148,7 @@ Builder.load_string("""\
             level_idx: 3
     BoxLayout:
         size_hint_y: None
-        height: app.main_app.font_size * 1.5 if app.main_app.debug else 0
+        height: app.button_height if app.main_app.debug else 0
         opacity: 1 if app.main_app.debug else 0
         KbdInputModeButton:
             text: 'below_target'
@@ -258,7 +258,7 @@ Builder.load_string("""\
         FlowButton:
             text: "evaluate '" + eval_text.text + "'"
             size_hint_y: None
-            height: app.main_app.font_size * 1.5
+            height: app.button_height
             square_fill_ink: app.app_states['selected_item_ink']
             on_release:
                 result_label.text = str(_(eval_text.text, \
