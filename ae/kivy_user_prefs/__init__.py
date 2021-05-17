@@ -42,7 +42,7 @@ from kivy.lang import Builder                                                   
 from ae.gui_app import register_package_images                                      # type: ignore
 
 
-__version__ = '0.1.22'
+__version__ = '0.1.23'
 
 
 register_package_images()
@@ -117,8 +117,6 @@ Builder.load_string("""\
             lang_idx: 1
         LangCodeButton:
             lang_idx: 2
-        LangCodeButton:
-            lang_idx: 3
     BoxLayout:
         size_hint_y: None
         height: app.button_height
@@ -254,7 +252,7 @@ Builder.load_string("""\
                 write_file_text(self.auto_complete_texts, norm_path("{ado}/FStringEvalSuggestions.txt"))
             on_text_validate:
                 result_label.text = str(_(eval_text.text, \
-                **dict(zip(('glo_vars', 'loc_vars'), app.main_app.help_variables(dict(self=self, tap_widget=self))))))
+                glo_vars=app.main_app.global_variables(evaluator_popup=root, input_widget=self)))
         FlowButton:
             text: "evaluate '" + eval_text.text + "'"
             size_hint_y: None
@@ -262,7 +260,7 @@ Builder.load_string("""\
             square_fill_ink: app.app_states['selected_item_ink']
             on_release:
                 result_label.text = str(_(eval_text.text, \
-                **dict(zip(('glo_vars', 'loc_vars'), app.main_app.help_variables(dict(self=self, tap_widget=self))))))
+                glo_vars=app.main_app.global_variables(evaluator_popup=root, tap_widget=self)))
         ScrollView:
             do_scroll_x: False
             Label:
