@@ -59,6 +59,7 @@ Builder.load_string("""\
 #: import THEME_LIGHT_BACKGROUND_COLOR ae.gui_app.THEME_LIGHT_BACKGROUND_COLOR
 #: import THEME_LIGHT_FONT_COLOR ae.gui_app.THEME_LIGHT_FONT_COLOR
 
+
 <UserPreferencesButton@FlowButton>
     tap_flow_id: id_of_flow('open', 'user_preferences')
     ellipse_fill_ink: app.mixed_back_ink
