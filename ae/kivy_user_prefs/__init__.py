@@ -42,7 +42,7 @@ from kivy.lang import Builder                                                   
 from ae.gui_app import register_package_images                                      # type: ignore
 
 
-__version__ = '0.1.23'
+__version__ = '0.1.24'
 
 
 register_package_images()
@@ -54,8 +54,6 @@ Builder.load_string("""\
 
 #: import DEBUG_LEVELS ae.core.DEBUG_LEVELS
 
-#: import MIN_FONT_SIZE ae.gui_app.MIN_FONT_SIZE
-#: import MAX_FONT_SIZE ae.gui_app.MAX_FONT_SIZE
 #: import THEME_DARK_BACKGROUND_COLOR ae.gui_app.THEME_DARK_BACKGROUND_COLOR
 #: import THEME_DARK_FONT_COLOR ae.gui_app.THEME_DARK_FONT_COLOR
 #: import THEME_LIGHT_BACKGROUND_COLOR ae.gui_app.THEME_LIGHT_BACKGROUND_COLOR
@@ -95,8 +93,8 @@ Builder.load_string("""\
     AppStateSlider:
         app_state_name: 'font_size'
         cursor_image: app.main_app.img_file('font_size', app.app_states['font_size'], app.app_states['light_theme'])
-        min: MIN_FONT_SIZE
-        max: MAX_FONT_SIZE
+        min: app.min_font_size
+        max: app.max_font_size
         step: 1
     BoxLayout:
         size_hint_y: None
