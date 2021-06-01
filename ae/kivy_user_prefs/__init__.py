@@ -42,7 +42,7 @@ from kivy.lang import Builder                                                   
 from ae.gui_app import register_package_images                                      # type: ignore
 
 
-__version__ = '0.1.24'
+__version__ = '0.1.25'
 
 
 register_package_images()
@@ -261,6 +261,7 @@ Builder.load_string("""\
                 result_label.text = str(_(eval_text.text, \
                 glo_vars=app.main_app.global_variables(evaluator_popup=root, tap_widget=self)))
         ScrollView:
+            always_overscroll: False        # workaround to kivy scrollview bug (viewport kept at bottom)
             do_scroll_x: False
             Label:
                 id: result_label
