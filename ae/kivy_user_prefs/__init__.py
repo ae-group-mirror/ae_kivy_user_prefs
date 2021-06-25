@@ -42,7 +42,7 @@ from kivy.lang import Builder                                                   
 from ae.gui_app import register_package_images                                      # type: ignore
 
 
-__version__ = '0.2.25'
+__version__ = '0.2.26'
 
 
 register_package_images()
@@ -158,7 +158,6 @@ Builder.load_string("""\
         KbdInputModeButton:
             text: ''
     OptionalButton:
-        square_fill_ink: Window.clearcolor
         size_hint_x: 1
         text: "kivy settings"
         visible: app.main_app.verbose
@@ -166,19 +165,16 @@ Builder.load_string("""\
     OptionalButton:
         tap_flow_id: id_of_flow('open', 'iterable_displayer', 'app env info')
         tap_kwargs: dict(popup_kwargs=dict(title=self.text, data=app.main_app.app_env_dict()))
-        square_fill_ink: Window.clearcolor
         size_hint_x: 1
         text: "app and system info"
         visible: app.main_app.debug
     OptionalButton:
         tap_flow_id: id_of_flow('open', 'f_string_evaluator')
         tap_kwargs: dict(popup_kwargs=dict(title=self.text))
-        square_fill_ink: Window.clearcolor
         size_hint_x: 1
         text: "help message f-string evaluator"
         visible: app.main_app.debug
     OptionalButton:
-        square_fill_ink: Window.clearcolor
         size_hint_x: 1
         text: "backup configs/resources"
         visible: app.main_app.debug
