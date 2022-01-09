@@ -42,7 +42,7 @@ from kivy.lang import Builder                                                   
 from ae.gui_app import register_package_images                                      # type: ignore
 
 
-__version__ = '0.2.26'
+__version__ = '0.3.26'
 
 
 register_package_images()
@@ -242,9 +242,9 @@ Builder.load_string("""\
             size_hint_y: None
             height: app.main_app.font_size * 1.8
             focus: True
-            auto_complete_texts: file_lines(norm_path("{ado}/FStringEvalSuggestions.txt"))
+            auto_complete_texts: file_lines(normalize("{ado}/FStringEvalSuggestions.txt"))
             on_auto_complete_texts:
-                write_file_text(self.auto_complete_texts, norm_path("{ado}/FStringEvalSuggestions.txt"))
+                write_file_text(self.auto_complete_texts, normalize("{ado}/FStringEvalSuggestions.txt"))
             on_text_validate:
                 result_label.text = str(_(eval_text.text, \
                 glo_vars=app.main_app.global_variables(evaluator_popup=root, input_widget=self)))

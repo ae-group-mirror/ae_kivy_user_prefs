@@ -1,32 +1,34 @@
-<!--
-  THIS FILE IS EXCLUSIVELY MAINTAINED IN THE NAMESPACE ROOT PACKAGE. CHANGES HAVE TO BE DONE THERE.
--->
-# kivy_user_prefs portion of ae namespace package
+<!-- THIS FILE IS EXCLUSIVELY MAINTAINED by the project ae V0.2.85 -->
+<!-- THIS FILE IS EXCLUSIVELY MAINTAINED by the project aedev_tpl_namespace_root V0.3.6 -->
+# kivy_user_prefs 0.3.26
 
-[![GitLabPipeline](https://img.shields.io/gitlab/pipeline/ae-group/ae_kivy_user_prefs/master?logo=python)](
+[![GitLab develop](https://img.shields.io/gitlab/pipeline/ae-group/ae_kivy_user_prefs/develop?logo=python)](
     https://gitlab.com/ae-group/ae_kivy_user_prefs)
-[![PyPIVersion](https://img.shields.io/pypi/v/ae_kivy_user_prefs)](
+[![LatestPyPIrelease](
+    https://img.shields.io/gitlab/pipeline/ae-group/ae_kivy_user_prefs/release0.2.26?logo=python)](
+    https://gitlab.com/ae-group/ae_kivy_user_prefs/-/tree/release0.2.26)
+[![PyPIVersions](https://img.shields.io/pypi/v/ae_kivy_user_prefs)](
     https://pypi.org/project/ae-kivy-user-prefs/#history)
 
->The portions (modules and sub-packages) of the Application Environment for Python are within
-the `ae` namespace and are providing helper methods and classes to develop
-full-featured applications with Python.
+>ae namespace package portion kivy_user_prefs: user preferences widgets for your kivy app.
 
 [![Coverage](https://ae-group.gitlab.io/ae_kivy_user_prefs/coverage.svg)](
-    https://ae-group.gitlab.io/ae_kivy_user_prefs/coverage/ae_kivy_user_prefs_py.html)
+    https://ae-group.gitlab.io/ae_kivy_user_prefs/coverage/index.html)
 [![MyPyPrecision](https://ae-group.gitlab.io/ae_kivy_user_prefs/mypy.svg)](
     https://ae-group.gitlab.io/ae_kivy_user_prefs/lineprecision.txt)
 [![PyLintScore](https://ae-group.gitlab.io/ae_kivy_user_prefs/pylint.svg)](
     https://ae-group.gitlab.io/ae_kivy_user_prefs/pylint.log)
 
 [![PyPIImplementation](https://img.shields.io/pypi/implementation/ae_kivy_user_prefs)](
-    https://pypi.org/project/ae-kivy-user-prefs/)
+    https://gitlab.com/ae-group/ae_kivy_user_prefs/)
 [![PyPIPyVersions](https://img.shields.io/pypi/pyversions/ae_kivy_user_prefs)](
-    https://pypi.org/project/ae-kivy-user-prefs/)
+    https://gitlab.com/ae-group/ae_kivy_user_prefs/)
 [![PyPIWheel](https://img.shields.io/pypi/wheel/ae_kivy_user_prefs)](
-    https://pypi.org/project/ae-kivy-user-prefs/)
+    https://gitlab.com/ae-group/ae_kivy_user_prefs/)
 [![PyPIFormat](https://img.shields.io/pypi/format/ae_kivy_user_prefs)](
     https://pypi.org/project/ae-kivy-user-prefs/)
+[![PyPILicense](https://img.shields.io/pypi/l/ae_kivy_user_prefs)](
+    https://gitlab.com/ae-group/ae_kivy_user_prefs/-/blob/develop/LICENSE.md)
 [![PyPIStatus](https://img.shields.io/pypi/status/ae_kivy_user_prefs)](
     https://libraries.io/pypi/ae-kivy-user-prefs)
 [![PyPIDownloads](https://img.shields.io/pypi/dm/ae_kivy_user_prefs)](
@@ -36,36 +38,38 @@ full-featured applications with Python.
 ## installation
 
 
-execute the following command to use the ae.kivy_user_prefs sub-package in your
-application. it will install ae.kivy_user_prefs into your python (virtual) environment:
+execute the following command to install the
+ae.kivy_user_prefs package
+in the currently active virtual environment:
  
 ```shell script
 pip install ae-kivy-user-prefs
 ```
 
-if you instead want to contribute to this portion then first fork
-[the ae_kivy_user_prefs repository at GitLab](https://gitlab.com/ae-group/ae_kivy_user_prefs "ae.kivy_user_prefs code repository"),
-then pull it to your machine and finally execute the following command in the root folder
-of this repository (ae_kivy_user_prefs):
+if you want to contribute to this portion then first fork
+[the ae_kivy_user_prefs repository at GitLab](
+https://gitlab.com/ae-group/ae_kivy_user_prefs "ae.kivy_user_prefs code repository").
+after that pull it to your machine and finally execute the
+following command in the root folder of this repository
+(ae_kivy_user_prefs):
 
 ```shell script
 pip install -e .[dev]
 ```
 
-the last command will install this sub-package portion into your virtual environment, along with
-the tools you need to develop and run tests or to extend the portion documentation.
-to contribute only to the unit tests or to the documentation of this portion replace
-the setup extras key `dev` in the above command with `tests` or `docs` respectively.
+the last command will install this package portion, along with the tools you need
+to develop and run tests or to extend the portion documentation. to contribute only to the unit tests or to the
+documentation of this portion, replace the setup extras key `dev` in the above command with `tests` or `docs`
+respectively.
+
+more detailed explanations on how to contribute to this project
+[are available here](
+https://gitlab.com/ae-group/ae_kivy_user_prefs/-/blob/develop/CONTRIBUTING.rst)
 
 
 ## namespace portion documentation
 
-more info on the features and usage of this portion are available at
-[ReadTheDocs](https://ae.readthedocs.io/en/latest/_autosummary/ae.kivy_user_prefs.html#module-ae.kivy_user_prefs
+information on the features and usage of this portion are available at
+[ReadTheDocs](
+https://ae.readthedocs.io/en/latest/_autosummary/ae.kivy_user_prefs.html#module-ae.kivy_user_prefs
 "ae_kivy_user_prefs documentation").
-
-<!-- common files version 0.2.77 deployed version 0.2.25 (with 0.2.77)
-     to https://gitlab.com/ae-group as ae_kivy_user_prefs sub-package as well as
-     to https://ae-group.gitlab.io with CI check results as well as
-     to https://pypi.org/project/ae-kivy-user-prefs as namespace portion ae-kivy-user-prefs.
--->
