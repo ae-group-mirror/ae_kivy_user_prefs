@@ -1,12 +1,12 @@
-<!-- THIS FILE IS EXCLUSIVELY MAINTAINED by the project ae V0.2.85 -->
-<!-- THIS FILE IS EXCLUSIVELY MAINTAINED by the project aedev_tpl_namespace_root V0.3.6 -->
-# kivy_user_prefs 0.3.26
+<!-- THIS FILE IS EXCLUSIVELY MAINTAINED by the project ae.ae V0.3.88 -->
+<!-- THIS FILE IS EXCLUSIVELY MAINTAINED by the project aedev.tpl_namespace_root V0.3.10 -->
+# kivy_user_prefs 0.3.27
 
 [![GitLab develop](https://img.shields.io/gitlab/pipeline/ae-group/ae_kivy_user_prefs/develop?logo=python)](
     https://gitlab.com/ae-group/ae_kivy_user_prefs)
 [![LatestPyPIrelease](
-    https://img.shields.io/gitlab/pipeline/ae-group/ae_kivy_user_prefs/release0.2.26?logo=python)](
-    https://gitlab.com/ae-group/ae_kivy_user_prefs/-/tree/release0.2.26)
+    https://img.shields.io/gitlab/pipeline/ae-group/ae_kivy_user_prefs/release0.3.26?logo=python)](
+    https://gitlab.com/ae-group/ae_kivy_user_prefs/-/tree/release0.3.26)
 [![PyPIVersions](https://img.shields.io/pypi/v/ae_kivy_user_prefs)](
     https://pypi.org/project/ae-kivy-user-prefs/#history)
 
@@ -71,5 +71,5 @@ https://gitlab.com/ae-group/ae_kivy_user_prefs/-/blob/develop/CONTRIBUTING.rst)
 
 information on the features and usage of this portion are available at
 [ReadTheDocs](
-https://ae.readthedocs.io/en/latest/_autosummary/ae.kivy_user_prefs.html#module-ae.kivy_user_prefs
+https://ae.readthedocs.io/en/latest/_autosummary/ae.kivy_user_prefs.html
 "ae_kivy_user_prefs documentation").
