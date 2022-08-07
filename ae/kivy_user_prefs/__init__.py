@@ -42,7 +42,7 @@ from kivy.lang import Builder                                                   
 from ae.gui_app import register_package_images                                      # type: ignore
 
 
-__version__ = '0.3.27'
+__version__ = '0.3.28'
 
 
 register_package_images()
@@ -195,7 +195,7 @@ Builder.load_string("""\
     on_complete_opened: self.fully_opened = True; color_editor.color = app.app_states[root.attach_to.color_name]
     ColorPicker:
         id: color_editor
-        on_color: root.fully_opened and app.main_app.change_app_state(root.attach_to.color_name, tuple(args[1]))
+        on_color: root.fully_opened and app.main_app.change_app_state(root.attach_to.color_name, list(args[1]))
         size_hint_y: None
         height: self.width
         canvas.before:
