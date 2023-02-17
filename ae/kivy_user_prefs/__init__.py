@@ -42,13 +42,14 @@ from kivy.lang import Builder                                                   
 from ae.gui_app import register_package_images                                      # type: ignore
 
 
-__version__ = '0.3.28'
+__version__ = '0.3.29'
 
 
 register_package_images()
 
 
 Builder.load_string("""\
+#: import _i_ ae.kivy_iterable_displayer
 #: import DEF_LANGUAGE ae.i18n.DEF_LANGUAGE
 #: import INSTALLED_LANGUAGES ae.i18n.INSTALLED_LANGUAGES
 
