@@ -4,5 +4,5 @@ ae_i18n
 ae_core
 kivy
 ae_gui_app
-ae_kivy_app
+ae_kivy
 ae_kivy_iterable_displayer
