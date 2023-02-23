@@ -21,7 +21,7 @@ Alternatively and when you use the Kivy framework for your app, you can import i
     fired after Kivy has imported the main KV file.
 
 
-The user preferences are implemented as a :class:`~ae.kivy_app.FlowDropDown` via the widget `UserPreferencesPopup`.
+The user preferences are implemented as a :class:`~ae.kivy.widgets.FlowDropDown` via the widget `UserPreferencesPopup`.
 
 To integrate it in your app you simply add the `UserPreferencesButton` widget to the main KV file of your app.
 
@@ -32,8 +32,8 @@ user preferences debug mode
 The user preferences are activating a debug mode when you click/touch the `UserPreferencesButton` button more than three
 times within 6 seconds.
 
-This debug mode activation is implemented in the :meth:`~ae.kivy_app.KivyMainApp.on_user_preferences_open`  event
-handler method declared in the :mod:`ae.kivy_app` module. It can be disabled for your app by simply overriding this
+This debug mode activation is implemented in the :meth:`~ae.kivy.apps.KivyMainApp.on_user_preferences_open`  event
+handler method declared in the :mod:`ae.kivy.apps` module. It can be disabled for your app by simply overriding this
 method with an empty method in your main app class.
 
 """
@@ -42,7 +42,7 @@ from kivy.lang import Builder                                                   
 from ae.gui_app import register_package_images                                      # type: ignore
 
 
-__version__ = '0.3.29'
+__version__ = '0.3.30'
 
 
 register_package_images()
