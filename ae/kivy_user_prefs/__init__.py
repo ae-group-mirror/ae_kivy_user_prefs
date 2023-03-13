@@ -2,14 +2,15 @@
 user preferences widgets for your kivy app
 ==========================================
 
-This namespace portion is providing a set of widgets to allow the user of your app to change the her/his personal
+This namespace portion is providing a set of widgets to allow the users of your app to change their personal
 app settings/preferences, like the theme, the font size, the language and the used colors.
 
 To use it in your app import this module, which can be done either in one of the modules of your app via::
 
     import ae.kivy_user_prefs
 
-Alternatively and when you use the Kivy framework for your app, you can import it within your main KV file, like this::
+Alternatively and when you use the `Kivy framework <https://kivy.org>`__ for your app, you can import it
+within your main KV file, like this::
 
     #: import _any_dummy_name ae.kivy_user_prefs
 
@@ -42,7 +43,7 @@ from kivy.lang import Builder                                                   
 from ae.gui_app import register_package_images                                      # type: ignore
 
 
-__version__ = '0.3.30'
+__version__ = '0.3.31'
 
 
 register_package_images()
