@@ -1,16 +1,16 @@
-<!-- THIS FILE IS EXCLUSIVELY MAINTAINED by the project ae.ae V0.3.92 -->
-<!-- THIS FILE IS EXCLUSIVELY MAINTAINED by the project aedev.tpl_namespace_root V0.3.13 -->
-# kivy_user_prefs 0.3.31
+<!-- THIS FILE IS EXCLUSIVELY MAINTAINED by the project ae.ae V0.3.95 -->
+<!-- THIS FILE IS EXCLUSIVELY MAINTAINED by the project aedev.tpl_namespace_root V0.3.14 -->
+# kivy_user_prefs 0.3.32
 
 [![GitLab develop](https://img.shields.io/gitlab/pipeline/ae-group/ae_kivy_user_prefs/develop?logo=python)](
     https://gitlab.com/ae-group/ae_kivy_user_prefs)
 [![LatestPyPIrelease](
-    https://img.shields.io/gitlab/pipeline/ae-group/ae_kivy_user_prefs/release0.3.30?logo=python)](
-    https://gitlab.com/ae-group/ae_kivy_user_prefs/-/tree/release0.3.30)
+    https://img.shields.io/gitlab/pipeline/ae-group/ae_kivy_user_prefs/release0.3.31?logo=python)](
+    https://gitlab.com/ae-group/ae_kivy_user_prefs/-/tree/release0.3.31)
 [![PyPIVersions](https://img.shields.io/pypi/v/ae_kivy_user_prefs)](
     https://pypi.org/project/ae-kivy-user-prefs/#history)
 
->ae namespace package portion kivy_user_prefs: user preferences widgets for your kivy app.
+>ae_kivy_user_prefs package 0.3.32.
 
 [![Coverage](https://ae-group.gitlab.io/ae_kivy_user_prefs/coverage.svg)](
     https://ae-group.gitlab.io/ae_kivy_user_prefs/coverage/index.html)
