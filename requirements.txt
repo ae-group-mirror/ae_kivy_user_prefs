@@ -1,5 +1,5 @@
-# dependencies of the kivy_user_prefs portion (most of them hidden in kv string)
-ae_files
+# dependencies of the kivy_user_prefs portion (some of them hidden in kv string)
+ae_base
 ae_i18n
 ae_core
 kivy
