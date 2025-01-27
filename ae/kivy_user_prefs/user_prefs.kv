@@ -121,13 +121,13 @@
         tap_kwargs: dict(popup_kwargs=dict(title=self.text, data=app.main_app.app_env_dict()))
         size_hint_x: 1
         text: "app and system info"
-        visible: app.main_app.debug
+        visible: app.main_app.verbose
     OptionalButton:
         tap_flow_id: id_of_flow('open', 'f_string_evaluator')
         tap_kwargs: dict(popup_kwargs=dict(title=self.text))
         size_hint_x: 1
         text: "help message f-string evaluator"
-        visible: app.main_app.debug
+        visible: app.main_app.verbose
     OptionalButton:
         size_hint_x: 1
         text: "backup configs/resources"
@@ -137,14 +137,22 @@
             root.close()
     OptionalButton:
         tap_flow_id: id_of_flow('open', 'user_name_editor') # open UserNameEditor widget implemented in :mod:`ae.kivy`
+        tap_kwargs: dict(popups_to_close=(root, ))
         size_hint_x: 1
-        text: "register new user/change " + app.main_app.user_id
-        visible: app.main_app.debug and hasattr(app.main_app, 'on_credentials_import')
+        text: "add new or change current user " + app.main_app.user_id
+        visible: app.main_app.debug
     OptionalButton:
-        tap_flow_id: id_of_flow('import', 'credentials')    # event handler implemented in :mod:`ae.kivy.apps` module
+        tap_flow_id: id_of_flow('show', 'input')
+        tap_kwargs:
+            dict(popups_to_close=(root, ), popup_kwargs=dict(
+            message="file path/name",
+            title="clipboard content save",
+            confirm_flow_id=id_of_flow('save', 'clipboard_file'),
+            confirm_text="save"))
+            # calling event handler :meth:`ae.kivy.apps.KivyMainApp.on_clipboard_file_save`
         size_hint_x: 1
-        text: "import credentials from clipboard"
-        visible: app.main_app.debug and hasattr(app.main_app, 'on_credentials_import')
+        text: "save clipboard content"
+        visible: app.main_app.debug and hasattr(app.main_app, 'on_clipboard_file_save')
 
 
 <ColorsMenuPopup@FlowDropDown>
@@ -213,9 +221,9 @@
             size_hint_y: None
             height: app.main_app.font_size * 1.8
             focus: True
-            auto_complete_texts: file_lines(normalize("{ado}/FStringEvalSuggestions.txt"))
+            auto_complete_texts: file_lines(normalize("{usr}/FStringEvalSuggestions.txt"))
             on_auto_complete_texts:
-                write_file_text(self.auto_complete_texts, normalize("{ado}/FStringEvalSuggestions.txt"))
+                write_file_text(self.auto_complete_texts, normalize("{usr}/FStringEvalSuggestions.txt"))
             on_text_validate:
                 result_label.text = str(_(eval_text.text, \
                 glo_vars=app.main_app.global_variables(evaluator_popup=root, input_widget=self)))
