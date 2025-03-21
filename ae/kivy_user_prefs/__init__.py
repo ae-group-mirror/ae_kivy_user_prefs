@@ -52,7 +52,7 @@ from ae.kivy.widgets import FlowButton, FlowDropDown                            
 from ae.kivy.i18n import get_txt                                                    # type: ignore
 
 
-__version__ = '0.3.34'
+__version__ = '0.3.35'
 
 
 register_package_images()

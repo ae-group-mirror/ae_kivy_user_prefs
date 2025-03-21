@@ -1,3 +1,4 @@
+#: import Clipboard kivy.core.clipboard.Clipboard
 #: import _i_ ae.kivy_iterable_displayer
 #: import DEF_LANGUAGE ae.i18n.DEF_LANGUAGE
 #: import INSTALLED_LANGUAGES ae.i18n.INSTALLED_LANGUAGES
@@ -130,7 +131,7 @@
         visible: app.main_app.verbose
     OptionalButton:
         size_hint_x: 1
-        text: "backup configs/resources"
+        text: "dump configs/logs/resources"
         visible: app.main_app.debug
         on_release:
             app.main_app.show_message("at: " + app.main_app.backup_config_resources(), title="cfg/res backup stored"); \
@@ -146,13 +147,13 @@
         tap_kwargs:
             dict(popups_to_close=(root, ), popup_kwargs=dict(
             message="file path/name",
-            title="clipboard content save",
+            title=self.text,
             confirm_flow_id=id_of_flow('save', 'clipboard_file'),
-            confirm_text="save"))
+            confirm_text="delete" if Clipboard.paste() == 'DELETE_FILE' else "save"))
             # calling event handler :meth:`ae.kivy.apps.KivyMainApp.on_clipboard_file_save`
         size_hint_x: 1
-        text: "save clipboard content"
-        visible: app.main_app.debug and hasattr(app.main_app, 'on_clipboard_file_save')
+        text: "delete file" if Clipboard.paste() == 'DELETE_FILE' else "save clipboard content"
+        visible: app.main_app.debug and hasattr(app.main_app, 'on_clipboard_file_save') and Clipboard.paste()
 
 
 <ColorsMenuPopup@FlowDropDown>
