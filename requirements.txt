@@ -3,6 +3,6 @@ ae_base
 ae_i18n
 ae_core
 kivy
-ae_gui_app
+ae_gui
 ae_kivy
 ae_kivy_iterable_displayer
