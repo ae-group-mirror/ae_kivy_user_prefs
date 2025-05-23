@@ -5,11 +5,11 @@ user preferences widgets for your kivy app
 this namespace portion is providing a set of widgets to allow the users of your app to change their personal
 app states/settings/preferences, like the theme, the font size, the language and the used colors.
 
-to use it in your app import this module, which can be done either in one of the modules of your app via::
+to use it in your app, import this module, which can be done either in one of the modules of your app via::
 
     import ae.kivy_user_prefs
 
-alternatively and when you use the `Kivy framework <https://kivy.org>`__ for your app, you can import it
+alternatively, and when you use the `Kivy framework <https://kivy.org>`__ for your app, you can import it
 within your main KV file, like this::
 
     #: import _any_dummy_name ae.kivy_user_prefs
@@ -25,7 +25,7 @@ within your main KV file, like this::
 
 the user preferences are implemented as a :class:`~ae.kivy.widgets.FlowDropDown` via the widget `UserPreferencesPopup`.
 
-to integrate it in your app you simply add the `UserPreferencesButton` widget to the main KV file of your app.
+to integrate it in your app, you simply add the `UserPreferencesButton` widget to the main KV file of your app.
 
 
 user preferences debug mode
@@ -34,7 +34,7 @@ user preferences debug mode
 the user preferences are activating a debug mode when you click/touch the `UserPreferencesButton` button more than three
 times within 6 seconds.
 
-this debug mode activation is implemented in the :meth:`~ae.kivy.apps.KivyMainApp.on_user_preferences_open`  event
+this debug mode activation is implemented in the :meth:`~ae.kivy.apps.KivyMainApp.on_user_preferences_open` event
 handler method declared in the :mod:`ae.kivy.apps` module. it can be disabled for your app by simply overriding this
 method with an empty method in your main app class.
 """
@@ -51,7 +51,7 @@ from ae.kivy.widgets import FlowButton, FlowDropDown                            
 from ae.kivy.i18n import get_txt                                                    # type: ignore
 
 
-__version__ = '0.3.36'
+__version__ = '0.3.37'
 
 
 register_package_images()
@@ -92,6 +92,7 @@ class ThemesMenuPopup(FlowDropDown):        # pylint: disable=too-many-ancestors
             mnu_items.append({'kwargs': {
                 'text': theme_name,
                 'tap_flow_id': id_of_flow('change', 'theme', theme_name),
+                'tap_kwargs': {'popups_to_close': 1},
                 'on_alt_tap': partial(_confirm, theme_id=theme_name)}})
 
         if mnu_items:
