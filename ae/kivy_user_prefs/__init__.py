@@ -16,11 +16,10 @@ within your main KV file, like this::
 
 .. note::
     the i18n translation texts of this namespace portion are provided mainly by the portion :mod:`ae.i18n`, registered
-    on import of it, and the color names by :mod:`ae.gui.utils`. so when you import this portion from the main KV file
-    of your app, and your app is overwriting a translation text of this portion, then you have to make sure
-    that the translation texts of your main app get registered after the import of this portion. For that reason
-    :class:`~ae.gui.app.MainAppBase` is using the `on_app_build` event to load the application resources,
-    which gets fired after Kivy has imported the main KV file.
+    on import of it, and the color names by :mod:`ae.gui.utils`. if your app is overwriting a translation text of this
+    portion, then make sure that the translation texts of your main app get registered after the import of this portion.
+    this can be done in the `on_app_build` event of the :class:`~ae.gui.app.MainAppBase` class, which gets fired after
+    Kivy has imported the main KV file, to load the application resources.
 
 
 the user preferences are implemented as a :class:`~ae.kivy.widgets.FlowDropDown` via the widget `UserPreferencesPopup`.
@@ -51,12 +50,12 @@ from ae.kivy.widgets import FlowButton, FlowDropDown                            
 from ae.kivy.i18n import get_txt                                                    # type: ignore
 
 
-__version__ = '0.3.37'
+__version__ = '0.3.38'
 
 
 register_package_images()
 
-
+# noinspection PyTypeChecker
 Builder.load_file(os_path_join(os_path_dirname(__file__), "user_prefs.kv"))
 
 
